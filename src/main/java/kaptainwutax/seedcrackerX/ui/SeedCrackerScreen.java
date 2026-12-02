@@ -24,6 +24,7 @@ public class SeedCrackerScreen extends Screen {
     private final Screen parent;
     private Button toggleButton;
     private Button copyButton;
+    private Button biomeButton;
 
     public SeedCrackerScreen(Screen parent) {
         super(Component.literal("SeedCrackerX"));
@@ -32,12 +33,13 @@ public class SeedCrackerScreen extends Screen {
 
     @Override
     protected void init() {
-        int bh = this.height < 250 ? 24 : 32;
+        int bh = buttonHeight();
         int gap = 4;
         int bw = Math.min(this.width / 2 - 15, 200);
         int leftX = this.width / 2 - bw - gap;
         int rightX = this.width / 2 + gap;
-        int row3 = this.height - bh - 6;
+        int row4 = this.height - bh - 6;
+        int row3 = row4 - bh - gap;
         int row2 = row3 - bh - gap;
         int row1 = row2 - bh - gap;
 
@@ -50,14 +52,31 @@ public class SeedCrackerScreen extends Screen {
         this.toggleButton = this.addRenderableWidget(Button.builder(toggleLabel(), b -> toggleActive())
                 .bounds(leftX, row2, bw, bh).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Сбросить данные"), b -> SeedCracker.get().reset())
+        this.biomeButton = this.addRenderableWidget(Button.builder(biomeLabel(), b -> toggleBiomes())
                 .bounds(rightX, row2, bw, bh).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Настройки"), b -> openSettings())
+        this.addRenderableWidget(Button.builder(Component.literal("Сбросить данные"), b -> SeedCracker.get().reset())
                 .bounds(leftX, row3, bw, bh).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> this.onClose())
+        this.addRenderableWidget(Button.builder(Component.literal("Настройки"), b -> openSettings())
                 .bounds(rightX, row3, bw, bh).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> this.onClose())
+                .bounds(leftX, row4, bw * 2 + gap * 2, bh).build());
+    }
+
+    private int buttonHeight() {
+        return this.height < 250 ? 20 : 26;
+    }
+
+    private Component biomeLabel() {
+        return Component.literal(Config.get().biome.get() ? "Биомы: ВКЛ" : "Биомы: ВЫКЛ");
+    }
+
+    private void toggleBiomes() {
+        Config.get().biome.set(!Config.get().biome.get());
+        Config.save();
+        this.biomeButton.setMessage(biomeLabel());
     }
 
     private Component toggleLabel() {
@@ -118,6 +137,7 @@ public class SeedCrackerScreen extends Screen {
 
         DataStorage storage = SeedCracker.get().getDataStorage();
         this.copyButton.setMessage(copyLabel());
+        this.biomeButton.setMessage(biomeLabel());
 
         graphics.drawCenteredString(this.font, this.title, this.width / 2, 6, 0xFFFFFFFF);
 
@@ -125,10 +145,14 @@ public class SeedCrackerScreen extends Screen {
         int barX = this.width / 2 - barW / 2;
         int y = 20;
 
-        y = drawBar(graphics, "Данные структур", storage.getBaseBits(), storage.getWantedBits(), barX, y, barW);
-        y = drawBar(graphics, "Для расчёта сида", storage.getLiftingBits(), 40, barX, y, barW);
-
         TimeMachine tm = storage.getTimeMachine();
+        boolean step1Done = !tm.structureSeeds.isEmpty() || !tm.worldSeeds.isEmpty();
+        y = drawBar(graphics, "Шаг 1: постройки", step1Done ? Hints.LIFTING_BITS : storage.getLiftingBits(), Hints.LIFTING_BITS, barX, y, barW);
+        y = drawBar(graphics, "Шаг 2: спаунеры", storage.getDecoratorBits(), Hints.DECORATOR_BITS, barX, y, barW);
+        if (Config.get().biome.get()) {
+            y = drawBar(graphics, "Шаг 2: биомы", storage.biomeSeedData.size(), Hints.BIOME_POINTS, barX, y, barW);
+        }
+
         String status;
         int statusColor = 0xFFFFFFFF;
         if (tm.worldSeeds.size() == 1) {
@@ -146,7 +170,7 @@ public class SeedCrackerScreen extends Screen {
         graphics.drawCenteredString(this.font, Component.literal(status), this.width / 2, y, statusColor);
         y += 14;
 
-        int hintBottom = this.height - (this.height < 250 ? 24 : 32) * 3 - 20;
+        int hintBottom = this.height - buttonHeight() * 4 - 24;
         List<String> hints = Hints.build(storage);
         for (String hint : hints) {
             List<FormattedCharSequence> wrapped = this.font.split(Component.literal(hint), this.width - 40);
