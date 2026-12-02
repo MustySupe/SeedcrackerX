@@ -8,6 +8,7 @@
   "client": [
     "ClientLevelMixin",
     "PauseScreenMixin",
+    "ChatScreenMixin",
     "ClientPacketListenerMixin",
     "LocalPlayerMixin"
   ],
