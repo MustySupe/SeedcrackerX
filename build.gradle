@@ -18,7 +18,6 @@ repositories {
 	// copies of the seedfinding libraries, because maven.seedfinding.com / nexus.seedfinding.com is often down
 	maven {
 		url uri("local-repo")
-		metadataSources { artifact() }
 		content { includeGroup "com.seedfinding" }
 	}
 	maven { url "https://maven.terraformersmc.com/releases" }
