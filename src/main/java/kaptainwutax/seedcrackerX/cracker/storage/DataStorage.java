@@ -197,6 +197,10 @@ public class DataStorage {
         return 32.0D;
     }
 
+    public int getBiomeDataCount() {
+        return this.biomeSeedData.size();
+    }
+
     public boolean notEnoughBiomeData() {
         return this.biomeSeedData.size() < 7;
     }

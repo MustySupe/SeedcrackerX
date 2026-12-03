@@ -56,7 +56,7 @@ public class Hints {
         if (structureSeeds > 0) {
             lines.add("Шаг 1 готов: структурный сид найден. Осталось найти мировой.");
             double decorators = storage.getDecoratorBits();
-            int biomes = storage.biomeSeedData.size();
+            int biomes = storage.getBiomeDataCount();
             lines.add("Вариант А: комнаты со спаунерами в пещерах (собрано " + (int) decorators + " из " + (int) DECORATOR_BITS + " бит).");
             if (Config.get().biome.get()) {
                 lines.add("Вариант Б: ходите по разным биомам (собрано " + biomes + " из " + BIOME_POINTS + ").");

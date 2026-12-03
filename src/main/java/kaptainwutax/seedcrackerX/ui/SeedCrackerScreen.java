@@ -150,7 +150,7 @@ public class SeedCrackerScreen extends Screen {
         y = drawBar(graphics, "Шаг 1: постройки", step1Done ? Hints.LIFTING_BITS : storage.getLiftingBits(), Hints.LIFTING_BITS, barX, y, barW);
         y = drawBar(graphics, "Шаг 2: спаунеры", storage.getDecoratorBits(), Hints.DECORATOR_BITS, barX, y, barW);
         if (Config.get().biome.get()) {
-            y = drawBar(graphics, "Шаг 2: биомы", storage.biomeSeedData.size(), Hints.BIOME_POINTS, barX, y, barW);
+            y = drawBar(graphics, "Шаг 2: биомы", storage.getBiomeDataCount(), Hints.BIOME_POINTS, barX, y, barW);
         }
 
         String status;
