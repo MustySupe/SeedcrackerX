@@ -9,6 +9,7 @@
     "ClientLevelMixin",
     "PauseScreenMixin",
     "ChatScreenMixin",
+    "ChatScreenMixin",
     "ClientPacketListenerMixin",
     "LocalPlayerMixin"
   ],

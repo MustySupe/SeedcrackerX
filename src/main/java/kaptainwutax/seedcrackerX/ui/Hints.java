@@ -75,6 +75,10 @@ public class Hints {
             if (name.contains("Dungeon")) spawners++;
         }
 
+        if (foundTypes.contains("Dungeon") || foundTypes.contains("DeepDungeon")) {
+            lines.add("Спаунер сам по себе сид не даёт: в версиях с 1.18 он нужен только в конце, когда структурный сид уже найден.");
+        }
+
         double lifting = storage.getLiftingBits();
         double missing = Math.max(0, LIFTING_BITS - lifting);
 

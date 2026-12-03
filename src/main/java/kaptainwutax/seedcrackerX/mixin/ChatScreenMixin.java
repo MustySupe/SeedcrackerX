@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Adds a "SeedCracker" button to the chat screen, so that the panel is one tap away on a phone.
+ * Adds a big "SeedCracker" button to the chat screen, so the panel opens without typing commands.
  */
 @Mixin(ChatScreen.class)
 public abstract class ChatScreenMixin extends Screen {
@@ -21,12 +21,12 @@ public abstract class ChatScreenMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "init", at = @At("TAIL"))
+    @Inject(method = "init", at = @At("TAIL"), require = 0)
     private void seedcracker$addButton(CallbackInfo ci) {
         int w = Math.min(this.width / 3, 160);
-        int h = this.height < 250 ? 20 : 26;
+        int h = this.height < 250 ? 24 : 32;
         this.addRenderableWidget(Button.builder(Component.literal("SeedCracker"),
-                        b -> Minecraft.getInstance().setScreen(new SeedCrackerScreen(this)))
+                        b -> Minecraft.getInstance().setScreen(new SeedCrackerScreen(null)))
                 .bounds(6, 6, w, h).build());
     }
 }
