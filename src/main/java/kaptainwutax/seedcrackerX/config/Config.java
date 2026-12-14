@@ -39,6 +39,12 @@ public class Config {
     public FeatureToggle biome = new FeatureToggle(false);
     public RenderType render = RenderType.XRAY;
     public boolean active = true;
+    // search for blocks and mobs (client side highlighting)
+    public boolean searchEnabled = false;
+    public String searchVersion = "1.21.11";
+    public int searchRadius = 3;
+    public java.util.Set<String> searchBlocks = new java.util.LinkedHashSet<>();
+    public java.util.Set<String> searchMobs = new java.util.LinkedHashSet<>();
     public boolean debug = false;
     public boolean antiXrayBypass = true;
     private MCVersion version = MCVersion.latest();

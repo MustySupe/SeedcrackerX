@@ -67,11 +67,12 @@ public class FinderQueue {
     }
 
     private void extractCuboids(LevelRenderState state, Camera camera) {
+        Set<Cuboid> cuboids = new HashSet<>();
+        kaptainwutax.seedcrackerX.search.SearchHighlighter.get().collect(cuboids, camera);
         if (Config.get().render == Config.RenderType.OFF) {
-            state.setData(CUBOID_SET_KEY, Collections.emptySet());
+            state.setData(CUBOID_SET_KEY, cuboids);
             return;
         }
-        Set<Cuboid> cuboids = new HashSet<>();
         this.finderControl.getActiveFinders().forEach(finder -> {
             if (finder.shouldRender()) {
                 finder.cuboids.forEach(cuboid -> cuboids.add(cuboid.offset(camera)));

@@ -61,8 +61,12 @@ public class SeedCrackerScreen extends Screen {
         this.addRenderableWidget(Button.builder(Component.literal("Настройки"), b -> openSettings())
                 .bounds(rightX, row3, bw, bh).build());
 
+        this.addRenderableWidget(Button.builder(Component.literal("Поиск блоков и мобов"), b -> {
+            if (this.minecraft != null) this.minecraft.setScreen(new kaptainwutax.seedcrackerX.search.SearchScreen(this));
+        }).bounds(leftX, row4, bw, bh).build());
+
         this.addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> this.onClose())
-                .bounds(leftX, row4, bw * 2 + gap * 2, bh).build());
+                .bounds(rightX, row4, bw, bh).build());
     }
 
     private int buttonHeight() {
