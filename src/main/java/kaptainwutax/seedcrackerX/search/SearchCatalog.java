@@ -7,6 +7,8 @@ import net.minecraft.world.level.block.Block;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -20,8 +22,22 @@ public final class SearchCatalog {
             "1.20.6", "1.21.1", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11"
     };
 
-    public record Item(String id, String name, int since, boolean mob) {
+    public record Item(String id, String name, int since, boolean mob, String dims) {
     }
+
+    /** Dimensions where the thing can be found: o = overworld, n = nether, e = end. Default is the overworld only. */
+    private static final Map<String, String> DIMS = Map.ofEntries(
+            Map.entry("nether_quartz_ore", "n"), Map.entry("nether_gold_ore", "n"), Map.entry("ancient_debris", "n"),
+            Map.entry("nether_portal", "on"), Map.entry("crying_obsidian", "on"), Map.entry("respawn_anchor", "n"),
+            Map.entry("obsidian", "one"), Map.entry("lodestone", "on"), Map.entry("spawner", "on"),
+            Map.entry("chest", "one"), Map.entry("end_portal", "oe"), Map.entry("dried_ghast", "n"),
+            Map.entry("zombified_piglin", "on"), Map.entry("ghast", "n"), Map.entry("blaze", "n"),
+            Map.entry("magma_cube", "n"), Map.entry("wither_skeleton", "n"), Map.entry("piglin", "n"),
+            Map.entry("piglin_brute", "n"), Map.entry("hoglin", "n"), Map.entry("zoglin", "n"),
+            Map.entry("strider", "n"), Map.entry("skeleton", "on"), Map.entry("enderman", "one"),
+            Map.entry("wither", "on"), Map.entry("ender_dragon", "e"), Map.entry("shulker", "e"),
+            Map.entry("endermite", "oe"), Map.entry("happy_ghast", "on")
+    );
 
     private static final List<Item> BLOCKS = new ArrayList<>();
     private static final List<Item> MOBS = new ArrayList<>();
@@ -40,11 +56,11 @@ public final class SearchCatalog {
     }
 
     private static void block(String id, String name, String since) {
-        BLOCKS.add(new Item(id, name, versionIndex(since), false));
+        BLOCKS.add(new Item(id, name, versionIndex(since), false, DIMS.getOrDefault(id, "o")));
     }
 
     private static void mob(String id, String name, String since) {
-        MOBS.add(new Item(id, name, versionIndex(since), true));
+        MOBS.add(new Item(id, name, versionIndex(since), true, DIMS.getOrDefault(id, "o")));
     }
 
     static {
@@ -173,11 +189,16 @@ public final class SearchCatalog {
     /**
      * Items that exist in the chosen version and also in the game that is running now.
      */
-    public static List<Item> items(boolean mobs, String version) {
+    public static List<Item> items(boolean mobs, String version, int dimension, String query) {
         int idx = versionIndex(version);
+        String dimChar = dimension == 1 ? "o" : dimension == 2 ? "n" : dimension == 3 ? "e" : "";
+        String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         List<Item> result = new ArrayList<>();
         for (Item item : mobs ? MOBS : BLOCKS) {
-            if (item.since() <= idx && existsInGame(item)) {
+            if (item.since() > idx) continue;
+            if (!dimChar.isEmpty() && !item.dims().contains(dimChar)) continue;
+            if (!q.isEmpty() && !item.name().toLowerCase(Locale.ROOT).contains(q) && !item.id().contains(q)) continue;
+            if (existsInGame(item)) {
                 result.add(item);
             }
         }
