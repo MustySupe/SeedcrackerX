@@ -36,6 +36,15 @@ public class ScheduledSet<T> implements Iterable<T> {
         return this.baseSet.contains(e) || this.scheduledSet.contains(e);
     }
 
+    /** Copy of everything collected, including entries that wait to be added. */
+    public synchronized java.util.List<T> snapshot() {
+        java.util.List<T> list = new java.util.ArrayList<>(this.baseSet);
+        for (T e : this.scheduledSet) {
+            if (!this.baseSet.contains(e)) list.add(e);
+        }
+        return list;
+    }
+
     public Set<T> getBaseSet() {
         return this.baseSet;
     }

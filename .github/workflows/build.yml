@@ -14,6 +14,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - uses: actions/checkout@v3
     - name: Set up JDK 25
@@ -28,6 +30,16 @@ jobs:
       run: |
         ./gradlew build
     
+    - name: Publish phone build as release
+      if: github.ref == 'refs/heads/mc-26.3'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        J=$(ls build/libs/*.jar | grep -v -E -- '-(dev|api|sources)\.jar$' | head -1)
+        cp "$J" /tmp/seedcrackerX-phone-26.3.jar
+        gh release delete phone-26.3 --yes --cleanup-tag || true
+        gh release create phone-26.3 /tmp/seedcrackerX-phone-26.3.jar --target mc-26.3 --prerelease --title "SeedCrackerX phone build (26.3)" --notes "Build for Minecraft 26.3."
+
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       if: github.ref != format('refs/heads/{0}', github.event.repository.default_branch) # Only runs if this CI was NOT triggered by the default branch

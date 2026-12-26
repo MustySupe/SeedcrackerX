@@ -33,6 +33,7 @@ public class SeedCracker implements ModInitializer {
                 entrypoints.add(entrypoint.getEntrypoint()));
 
         FinderQueue.registerEvents();
+        kaptainwutax.seedcrackerX.search.SearchHighlighter.registerEvents();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> ClientCommands.registerCommands(dispatcher));
 

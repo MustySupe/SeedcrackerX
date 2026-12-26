@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.seedfinding</groupId>
+  <artifactId>mc_terrain</artifactId>
+  <version>a03e440ec5b282e399382f2cc5ad0db91b438d2e</version>
+  <packaging>jar</packaging>
+</project>

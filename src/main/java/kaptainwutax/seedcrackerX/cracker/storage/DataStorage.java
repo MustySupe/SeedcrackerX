@@ -125,6 +125,7 @@ public class DataStorage {
 
         this.baseSeedData.scheduleAdd(e);
         this.schedule(event::onDataAdded);
+        kaptainwutax.seedcrackerX.ui.DataNotifier.onAdded(this, data);
         return true;
     }
 
@@ -195,6 +196,14 @@ public class DataStorage {
 
     public double getWantedBits() {
         return 32.0D;
+    }
+
+    public java.util.List<Entry<BiomeData>> getBiomeData() {
+        return this.biomeSeedData.snapshot();
+    }
+
+    public int getBiomeDataCount() {
+        return this.biomeSeedData.size();
     }
 
     public boolean notEnoughBiomeData() {

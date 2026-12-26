@@ -46,6 +46,12 @@ public class Log {
             text1.append(Component.literal(data[1]));
         }
         sendMessage(text1);
+
+        // save the seed into a file and play a sound
+        boolean saved = SeedSaver.onSeed(translateKey, seedValue);
+        if (saved && translateKey.contains("WorldSeed")) {
+            warn("seedSavedToFile", "config/seedcrackerx/found_seeds.txt");
+        }
     }
 
     public static void printDungeonInfo(String message) {
